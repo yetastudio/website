@@ -36,23 +36,31 @@ button.dot::after {
 	position: absolute;
 	inset: 0;
 	border-radius: inherit;
+	overflow: hidden;
+}
+
+/* The bar slides in by transform: a clip-path repainted the page on every frame. */
+.fill::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
 	background-color: var(--color-text);
-	clip-path: inset(0 0 0 0 round var(--radius-pill));
 	animation: dot-fill var(--autoplay-interval) linear forwards;
 }
 
-.fill[data-paused] {
+.fill[data-paused]::before {
 	animation-play-state: paused;
 }
 
 @keyframes dot-fill {
 	from {
-		clip-path: inset(0 100% 0 0 round var(--radius-pill));
+		transform: translateX(-100%);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.fill {
+	.fill::before {
 		animation: none;
 	}
 }
