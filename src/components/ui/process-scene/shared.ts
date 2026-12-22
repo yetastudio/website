@@ -1,4 +1,4 @@
-import type { StageProps } from '@stageshow';
+import type { Play, StageProps } from '@stageshow';
 
 /** The six steps of Our Process, in order. */
 export const PROCESS_STEPS = ['discover', 'define', 'design', 'develop', 'integrate', 'launch'] as const;
@@ -25,3 +25,5 @@ export type SceneCopy = {
 	integrate: { connect: string; connected: string };
 	launch: { env: string; building: string; ready: string; url: string };
 };
+
+export type SceneProps<Step extends ProcessStep> = { copy: SceneCopy[Step]; play?: Play };

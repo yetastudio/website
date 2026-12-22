@@ -71,6 +71,12 @@
 	background: transparent;
 }
 
+/* The kit keeps its spinners turning while they are hidden; here one only turns while it shows */
+.root :global(.ss-check:not([data-pending]) .ss-check__arc),
+.root :global(.ss-states__item:not([data-on]) .ss-spinner) {
+	animation-play-state: paused;
+}
+
 /* The panel every scene hangs off a corner of the tile */
 .panel {
 	position: absolute;

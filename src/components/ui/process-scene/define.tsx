@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Avatar, Badge, Bar, Check, Roll, Stage, Text, type Act } from '@stageshow';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './define.module.css';
 
@@ -22,7 +22,7 @@ const ROWS = [132, 104, 150] as const;
 const POSTER: S = { done: ROWS.length, pending: -1, approved: true };
 
 async function script(a: Act<S>) {
-	await a.wait(2000);
+	await a.wait(200);
 	// Reset in place, the last change first
 	a.mark('reset');
 	await a.set({ approved: false });
@@ -46,13 +46,13 @@ async function script(a: Act<S>) {
 	// The brief is signed off
 	a.mark('approved');
 	await a.set({ approved: true });
-	await a.wait(1200);
+	await a.wait(3000);
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const DefineScene = memo(function DefineScene({ copy }: { copy: SceneCopy['define'] }) {
+export const DefineScene = memo(function DefineScene({ copy, play }: SceneProps<'define'>) {
 	return (
-		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={POSTER} poster={POSTER} script={script} className={styles.stage}>
+		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={POSTER} poster={POSTER} script={script} play={play} className={styles.stage}>
 			{(s) => (
 				<div className={`${look.panel} ${styles.brief}`}>
 					<div className={styles.head}>
