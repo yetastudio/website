@@ -25,14 +25,20 @@ export type RevealProps = {
  *
  * `mount` is pure CSS: the block is served already shown and a keyframe animation plays the
  * reveal at first paint, so above-the-fold words (the hero, the page's largest paint) never
- * wait for the JavaScript bundle to load and hydrate.
+ * wait for the JavaScript bundle to load and hydrate. It carries `data-offscreen` while it is
+ * out of view, so endless animations inside it can pause.
  */
 export function Reveal({ as: Tag = 'div', trigger = 'view', children, className, ...rest }: RevealProps) {
 	const ref = useRef<HTMLElement>(null);
 
 	useEffect(() => {
 		const block = ref.current;
-		if (!block || trigger === 'mount') return;
+		if (!block) return;
+		if (trigger === 'mount') {
+			const visibility = new IntersectionObserver((entries) => block.toggleAttribute('data-offscreen', !entries[entries.length - 1].isIntersecting));
+			visibility.observe(block);
+			return () => visibility.disconnect();
+		}
 		const observer = new IntersectionObserver(
 			(entries) => {
 				if (!entries.some((entry) => entry.isIntersecting)) return;

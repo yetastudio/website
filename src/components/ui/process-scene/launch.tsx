@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { Avatar, Badge, Bar, Roll, Stage, States, Text, type Act } from '@stageshow';
 import { ArrowUpRight, Globe } from 'lucide-react';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './launch.module.css';
 
@@ -25,7 +25,7 @@ type S = { phase: 'building' | 'ready'; run: boolean };
 const POSTER: S = { phase: 'ready', run: false };
 
 async function script(a: Act<S>) {
-	await a.wait(2300);
+	await a.wait(200);
 	// The next build starts on the same card
 	a.mark('building');
 	await a.set({ phase: 'building' });
@@ -39,13 +39,13 @@ async function script(a: Act<S>) {
 	await a.wait(450);
 	// The finished bar is behind the address now: put it back unseen
 	await a.snap({ run: false });
-	await a.wait(1500);
+	await a.wait(3600);
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const LaunchScene = memo(function LaunchScene({ copy }: { copy: SceneCopy['launch'] }) {
+export const LaunchScene = memo(function LaunchScene({ copy, play }: SceneProps<'launch'>) {
 	return (
-		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={POSTER} poster={POSTER} script={script} className={styles.stage}>
+		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={POSTER} poster={POSTER} script={script} play={play} className={styles.stage}>
 			{(s) => {
 				const ready = s.phase === 'ready';
 				return (

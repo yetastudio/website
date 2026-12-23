@@ -30,7 +30,7 @@ export function OurProcess() {
 			stepLabel={t('step')}
 			icon={item.icon}
 			hue={item.hue}
-			scene={isProcessStep(item.key) ? <ProcessScene step={item.key} /> : undefined}
+			scene={isProcessStep(item.key) ? <ProcessScene step={item.key} play="hover" /> : undefined}
 			title={t(`steps.${item.key}.title`)}
 			description={t(`steps.${item.key}.description`)}
 			className={styles.card}

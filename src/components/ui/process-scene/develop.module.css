@@ -107,20 +107,9 @@
 	opacity: 0;
 }
 
-/* Only where the keys go: blinking at rest, solid while typing */
+/* Only where the keys go. Solid: the poster shows it, and a poster runs nothing */
 .caret[data-on] {
 	opacity: 1;
-	animation: develop-caret 1.06s steps(1) infinite;
-}
-
-.caret[data-on][data-typing] {
-	animation: none;
-}
-
-@keyframes develop-caret {
-	50% {
-		opacity: 0;
-	}
 }
 
 /* The terminal is always a dark surface, a step lighter than a dark editor */

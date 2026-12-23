@@ -27,7 +27,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 		() => ({
 			lerp: 0.1,
 			smoothWheel: !reduced,
-			anchors: { offset: -96, immediate: reduced },
+			// Lenis already stops short by the sections' scroll-margin and the page's scroll-padding (80 + 80): this lands them 96 below the top.
+			anchors: { offset: 64, immediate: reduced },
 		}),
 		[reduced]
 	);

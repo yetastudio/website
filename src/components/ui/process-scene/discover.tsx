@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { Avatar, Badge, Bar, Stage, Text, type Act } from '@stageshow';
 import { Tag } from 'lucide-react';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './discover.module.css';
 
@@ -25,7 +25,7 @@ const ALL = 999;
 const POSTER: S = { sel: ALL, hl: 'mark', tag: true };
 
 async function script(a: Act<S>) {
-	await a.wait(2200);
+	await a.wait(200);
 	// Reset around the anchor: the tag leaves, then the highlight clears
 	a.mark('reset');
 	await a.set({ tag: false });
@@ -55,11 +55,11 @@ async function script(a: Act<S>) {
 	await a.set({ tag: true });
 	await a.wait(380);
 	await a.move('rest');
-	await a.wait(1200);
+	await a.wait(3200);
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const DiscoverScene = memo(function DiscoverScene({ copy }: { copy: SceneCopy['discover'] }) {
+export const DiscoverScene = memo(function DiscoverScene({ copy, play }: SceneProps<'discover'>) {
 	return (
 		<Stage<S>
 			width={SCENE_WIDTH}
@@ -67,6 +67,7 @@ export const DiscoverScene = memo(function DiscoverScene({ copy }: { copy: Scene
 			initial={POSTER}
 			poster={POSTER}
 			script={script}
+			play={play}
 			cursor={sceneCursor('rest')}
 			className={styles.stage}
 		>

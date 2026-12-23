@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { Bar, Caret, Prompt, Spinner, Stage, States, Text, type Act } from '@stageshow';
 import { Check } from 'lucide-react';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, type SceneCopy, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './develop.module.css';
 
@@ -53,7 +53,7 @@ function scriptFor(copy: SceneCopy['develop']) {
 	const known = scripts.get(id);
 	if (known) return known;
 	const script = async (a: Act<S>) => {
-		await a.wait(2000);
+		await a.wait(200);
 		// Reset in place, the last change first: the terminal's run, then the line
 		a.mark('reset');
 		await a.set({ clearing: 'term' });
@@ -86,18 +86,18 @@ function scriptFor(copy: SceneCopy['develop']) {
 		await a.set({ status: 'passed' });
 		await a.wait(420);
 		await a.set({ focus: 'editor' });
-		await a.wait(1300);
+		await a.wait(3100);
 	};
 	scripts.set(id, script);
 	return script;
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const DevelopScene = memo(function DevelopScene({ copy }: { copy: SceneCopy['develop'] }) {
+export const DevelopScene = memo(function DevelopScene({ copy, play }: SceneProps<'develop'>) {
 	const poster = posterFor(copy);
 	const space = copy.line.indexOf(' ');
 	return (
-		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={poster} poster={poster} script={scriptFor(copy)} className={styles.stage}>
+		<Stage<S> width={SCENE_WIDTH} height={SCENE_HEIGHT} initial={poster} poster={poster} script={scriptFor(copy)} play={play} className={styles.stage}>
 			{(s) => {
 				const keyword = space > 0 ? s.typed.slice(0, space) : '';
 				const rest = space > 0 ? s.typed.slice(space) : s.typed;
@@ -123,7 +123,7 @@ export const DevelopScene = memo(function DevelopScene({ copy }: { copy: SceneCo
 											>
 												<span className={styles.keyword}>{keyword}</span>
 												{rest}
-												<span className={styles.caret} data-on={editing || undefined} data-typing={(editing && s.typing) || undefined} />
+												<span className={styles.caret} data-on={editing || undefined} />
 											</span>
 										) : (
 											<span className={styles.tokens} data-indent={i === 5 || undefined}>

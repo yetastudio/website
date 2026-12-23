@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { Bar, Stage, Text, type Act } from '@stageshow';
 import { Frame, MousePointer2, Square, Type } from 'lucide-react';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './design.module.css';
 
@@ -45,7 +45,7 @@ async function dragTo(a: Act<S>, r: number, duration: number) {
 }
 
 async function script(a: Act<S>) {
-	await a.wait(1800);
+	await a.wait(200);
 	a.mark('sharp');
 	await dragTo(a, 4, 700);
 	await a.wait(900);
@@ -53,11 +53,11 @@ async function script(a: Act<S>) {
 	await dragTo(a, 20, 1100);
 	await a.wait(300);
 	await a.move('rest');
-	await a.wait(1400);
+	await a.wait(3000);
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const DesignScene = memo(function DesignScene({ copy }: { copy: SceneCopy['design'] }) {
+export const DesignScene = memo(function DesignScene({ copy, play }: SceneProps<'design'>) {
 	return (
 		<Stage<S>
 			width={SCENE_WIDTH}
@@ -65,6 +65,7 @@ export const DesignScene = memo(function DesignScene({ copy }: { copy: SceneCopy
 			initial={POSTER}
 			poster={POSTER}
 			script={script}
+			play={play}
 			cursor={sceneCursor('rest')}
 			className={styles.stage}
 		>

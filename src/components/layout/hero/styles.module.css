@@ -140,6 +140,12 @@
 		animation: word-sheen var(--doodle-shine-period) var(--ease-in-out) var(--doodle-delay) infinite;
 	}
 
+	/* Reveal marks the hero while it is off screen: an endless animation works every frame, even unseen. */
+	[data-offscreen] .sparkle .doodleSvg,
+	[data-offscreen] .shine {
+		animation-play-state: paused;
+	}
+
 	/* The strike crosses the whole word out once, like a pen moving across it. */
 	:global(.is-shown) .strike .doodleSvg {
 		animation: strike-wipe var(--strike-draw) var(--ease-in-out) var(--strike-delay) both;

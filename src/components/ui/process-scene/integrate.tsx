@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { BrandMark, Button, Connector, Stage, brandMarks, type Act } from '@stageshow';
 import { Check } from 'lucide-react';
 
-import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneCopy } from './shared';
+import { SCENE_HEIGHT, SCENE_WIDTH, sceneCursor, type SceneProps } from './shared';
 import look from './look.module.css';
 import styles from './integrate.module.css';
 
@@ -25,7 +25,7 @@ type S = { linked: boolean; done: boolean };
 const POSTER: S = { linked: true, done: true };
 
 async function script(a: Act<S>) {
-	await a.wait(2100);
+	await a.wait(200);
 	// Reset around the canvas, the last change first
 	a.mark('reset');
 	await a.set({ done: false });
@@ -44,11 +44,11 @@ async function script(a: Act<S>) {
 	await a.set({ done: true });
 	await a.wait(420);
 	await a.move('rest');
-	await a.wait(1400);
+	await a.wait(3300);
 }
 
 // Memoised: WhyScene and the stage hosts re-render around it with the same copy and playing flag.
-export const IntegrateScene = memo(function IntegrateScene({ copy }: { copy: SceneCopy['integrate'] }) {
+export const IntegrateScene = memo(function IntegrateScene({ copy, play }: SceneProps<'integrate'>) {
 	return (
 		<Stage<S>
 			width={SCENE_WIDTH}
@@ -56,6 +56,7 @@ export const IntegrateScene = memo(function IntegrateScene({ copy }: { copy: Sce
 			initial={POSTER}
 			poster={POSTER}
 			script={script}
+			play={play}
 			cursor={sceneCursor('rest')}
 			className={styles.stage}
 		>
